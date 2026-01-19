@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  font-family: "Outfit", "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  --bg-color: #f8fafc;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+}
+
+.dark {
+  --bg-color: #020617;
+  --card-bg: rgba(15, 23, 42, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.04);
+  --accent-color: #60a5fa;
+  --accent-hover: #3b82f6;
+  --header-bg: rgba(2, 6, 23, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.4;
+}
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.card {
+  @apply p-8 rounded-[48px] transition-all duration-500 select-none;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.card:hover {
+  box-shadow:
+    0 20px 40px -5px rgba(0, 0, 0, 0.1),
+    0 10px 20px -5px rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold cursor-pointer transition-all duration-300 border border-transparent active:scale-95;
+}
+
+.btn-lg {
+  @apply px-6 py-3.5;
+}
+
+.btn-icon {
+  @apply p-2 rounded-lg aspect-square;
+}
+
+.btn-primary {
+  @apply bg-blue-600 text-white shadow-lg shadow-blue-500/40 hover:bg-blue-500 hover:shadow-blue-500/60 hover:-translate-y-0.5;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-slate-500 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600 font-black;
+}
+
+.animate-in {
+  opacity: 0;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+.fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+.slide-in-from-bottom-4 {
+  transform: translateY(20px);
+  opacity: 0;
+  animation: slideInBottom 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideInBottom {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-enter-right {
+  animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.slide-enter-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Card Sliding Animations */
+@keyframes cardSlideInRight {
+  0% { transform: translateX(120%) scale(0.9); opacity: 0; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes cardSlideOutLeft {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(-120%) scale(0.9); opacity: 0; }
+}
+
+@keyframes cardSlideInLeft {
+  0% { transform: translateX(-120%) scale(0.9); opacity: 0; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes cardSlideOutRight {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(120%) scale(0.9); opacity: 0; }
+}
+
+.card-enter-right {
+  animation: cardSlideInRight 1.0s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.card-exit-left {
+  animation: cardSlideOutLeft 1.0s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.card-enter-left {
+  animation: cardSlideInLeft 1.0s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.card-exit-right {
+  animation: cardSlideOutRight 1.0s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Prevent accidental text selection highlights during drag */
+::selection {
+  background: rgba(59, 130, 246, 0.3); /* Blue with low opacity */
+  color: inherit;
+}
+
+input::selection, textarea::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: inherit;
+}
+
+/* React Grid Layout - Override default red placeholder */
+.react-grid-item.react-grid-placeholder {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-radius: 24px;
+  border: 2px dashed rgba(59, 130, 246, 0.5);
+  z-index: 80 !important;
+}
+
+.dark .react-grid-item.react-grid-placeholder {
+  background: rgba(96, 165, 250, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+/* Improve resize handle visibility */
+.react-grid-item > .react-resizable-handle::after {
+  border-color: rgba(59, 130, 246, 0.6) !important;
+}
+
+.dark .react-grid-item > .react-resizable-handle::after {
+  border-color: rgba(96, 165, 250, 0.6) !important;
+}
+
+/* Smooth transitions for grid items */
+.react-grid-item {
+  transition: all 200ms ease;
+}
+
+.react-grid-item.resizing,
+.react-grid-item.react-draggable-dragging {
+  opacity: 0.9;
+  z-index: 100;
+}
